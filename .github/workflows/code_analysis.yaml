@@ -104,6 +104,11 @@ jobs:
 
       - run: composer validate --strict --ansi
 
+      # New advisories should be seen, but not block a pull request that has nothing to do with them.
+      - name: Known vulnerabilities in the locked packages
+        run: composer audit --locked --abandoned=report --ansi
+        continue-on-error: true
+
       - name: Check XLIFF translation files
         run: php bin/lint-xliff translations --ansi
 
